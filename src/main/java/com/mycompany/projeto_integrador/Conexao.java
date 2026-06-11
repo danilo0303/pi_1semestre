@@ -3,7 +3,8 @@ package com.mycompany.projeto_integrador;
 import java.sql.*;
 
 public class Conexao {
-    private static final String URL =   "jdbc:mysql://localhost:3306/quimicando";  
+    private static final String SERVER_URL = "jdbc:mysql://localhost:3306/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8";
+    private static final String URL = "jdbc:mysql://localhost:3306/quimicando?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8";  
     private static final String USER = "root";
     private static final String PASSWORD = "tinCTrom";
     public static String usuarioLogado;
@@ -17,7 +18,7 @@ public class Conexao {
     }
 
     public static void inicializarBanco() {
-        String sql = "CREATE TABLE IF NOT EXISTS usuarios (" +
+        String sqlUsuarios = "CREATE TABLE IF NOT EXISTS usuarios (" +
                      "id INT AUTO_INCREMENT PRIMARY KEY," +
                      "usuario VARCHAR(50) NOT NULL UNIQUE," +
                      "email VARCHAR(100) NOT NULL UNIQUE," +
@@ -27,17 +28,33 @@ public class Conexao {
                      "quiz_feitos INT DEFAULT 0," +
                      "sequencia_dias INT DEFAULT 0)";
 
-        try (Connection conn = conectar(); Statement stmt = conn.createStatement()) {
-            // Executa a criação da tabela se ela não existir
-            stmt.execute(sql);
+        String sqlPerguntas = "CREATE TABLE IF NOT EXISTS perguntas (" +
+                      "id INT AUTO_INCREMENT PRIMARY KEY," +
+                      "enunciado TEXT NOT NULL," +
+                      "dificuldade VARCHAR(20) NOT NULL," +
+                      "alternativa_a VARCHAR(255) NOT NULL," +
+                      "alternativa_b VARCHAR(255) NOT NULL," +
+                      "alternativa_c VARCHAR(255) NOT NULL," +
+                      "alternativa_d VARCHAR(255) NOT NULL," +
+                      "alternativa_correta CHAR(1) NOT NULL)";
 
-            // Verifica se a tabela está vazia para criar o administrador padrão
+        try (Connection conn = DriverManager.getConnection(SERVER_URL, USER, PASSWORD);
+             Statement stmt = conn.createStatement()) {
+            stmt.execute("CREATE DATABASE IF NOT EXISTS quimicando CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+        } catch (SQLException e) {
+            System.out.println("Erro ao criar banco MySQL: " + e.getMessage());
+            return;
+        }
+
+        try (Connection conn = conectar(); Statement stmt = conn.createStatement()) {
+            stmt.execute(sqlUsuarios);
+            stmt.execute(sqlPerguntas);
+
             String check = "SELECT count(*) FROM usuarios";
             ResultSet rs = stmt.executeQuery(check);
             if (rs.next() && rs.getInt(1) == 0) {
-                // Ao inserir o admin, o MySQL usará o valor padrão (0) para as novas colunas numéricas
                 stmt.execute("INSERT INTO usuarios (usuario, email, senha) VALUES ('admin', 'admin@etec', '2026etec')");
-                System.out.println("Usuário padrão 'admin' criado com sucesso!");
+                System.out.println("Usuario padrao 'admin' criado com sucesso!");
             }
         } catch (SQLException e) {
             System.out.println("Erro ao inicializar MySQL: " + e.getMessage());

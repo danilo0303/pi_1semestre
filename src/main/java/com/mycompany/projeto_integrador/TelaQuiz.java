@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 
@@ -33,6 +35,7 @@ public class TelaQuiz extends javax.swing.JFrame {
     // CONSTRUTOR PRINCIPAL: Recebe a dificuldade escolhida pelo usuário
     public TelaQuiz(String dificuldade) {
         initComponents();
+        setLocationRelativeTo(null);
         this.dificuldadeEscolhida = dificuldade;
         
         // Inicializa e posiciona o gráfico circular por cima do layout absoluto
@@ -99,7 +102,7 @@ public class TelaQuiz extends javax.swing.JFrame {
         String url = "jdbc:mysql://localhost:3306/quimicando";
         String usuario = "root";
         String senha = "tinCTrom";
-        String sql = "SELECT * FROM tb_perguntas WHERE dificuldade = ?";
+        String sql = "SELECT * FROM perguntas WHERE dificuldade = ?";
 
         try (Connection conn = DriverManager.getConnection(url, usuario, senha);
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -114,12 +117,13 @@ public class TelaQuiz extends javax.swing.JFrame {
                     rs.getString("alternativa_b"),
                     rs.getString("alternativa_c"),
                     rs.getString("alternativa_d"),
-                    rs.getString("correta")
+                    rs.getString("alternativa_correta")
                 ));
             }
 
             if (listaPerguntas.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Nenhuma pergunta encontrada para esta dificuldade.");
+                dispose();
             }
 
         } catch (Exception e) {
@@ -165,7 +169,7 @@ public class TelaQuiz extends javax.swing.JFrame {
 
         buttonGroup1.add(rbAlternativaA);
         rbAlternativaA.setText("jRadioButton1");
-        getContentPane().add(rbAlternativaA, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 291, 400, 60));
+        getContentPane().add(rbAlternativaA, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 290, 400, 60));
 
         buttonGroup1.add(rbAlternativaB);
         rbAlternativaB.setText("jRadioButton1");
@@ -262,7 +266,7 @@ public class TelaQuiz extends javax.swing.JFrame {
         indiceAtual++;
         exibirPergunta();
     }      // TODO add your handling code here:
-    }//GEN-LAST:event_btnProximaActionPerformed
+    //GEN-LAST:event_btnProximaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnProxima;
@@ -283,3 +287,4 @@ public class TelaQuiz extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbAlternativaD;
     // End of variables declaration//GEN-END:variables
 
+}

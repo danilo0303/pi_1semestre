@@ -80,7 +80,7 @@ public class TelaLogin extends javax.swing.JFrame {
         if (usuarioExiste) {
             Conexao.usuarioLogado = email;
             JOptionPane.showMessageDialog(null, "Login realizado!");
-            TelaInicio tela = new TelaInicio();
+            Dificuldade tela = new Dificuldade();
             tela.setVisible(true);
             dispose();
         } else {

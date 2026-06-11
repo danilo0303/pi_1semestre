@@ -60,7 +60,7 @@ public class TelaInicio extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnjogarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnjogarActionPerformed
-        TelaLogin tela = new TelaLogin();
+        Dificuldade tela = new Dificuldade();
         tela.setVisible(true);
         dispose();
     }//GEN-LAST:event_btnjogarActionPerformed

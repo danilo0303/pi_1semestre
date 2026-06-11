@@ -17,6 +17,24 @@ public class Dificuldade extends javax.swing.JFrame {
      */
     public Dificuldade() {
         initComponents();
+        setLocationRelativeTo(null);
+        configurarCliquesNaImagem();
+    }
+
+    private void configurarCliquesNaImagem() {
+        JLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int x = evt.getX();
+                int y = evt.getY();
+
+                if (x >= 220 && x <= 470 && y >= 250 && y <= 560) {
+                    abrirQuiz("FACIL");
+                } else if (x >= 470 && x <= 730 && y >= 250 && y <= 560) {
+                    abrirQuiz("DIFICIL");
+                }
+            }
+        });
     }
 
     /**
@@ -41,31 +59,40 @@ public class Dificuldade extends javax.swing.JFrame {
         btnfacil.addActionListener(this::btnfacilActionPerformed);
         getContentPane().add(btnfacil, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 290, 190, 230));
 
-        btndificil.setText("jButton1");
+        btndificil.setText(" ");
         btndificil.setBorderPainted(false);
         btndificil.setContentAreaFilled(false);
         btndificil.setFocusPainted(false);
         btndificil.addActionListener(this::btndificilActionPerformed);
-        getContentPane().add(btndificil, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 280, 200, 240));
+        getContentPane().add(btndificil, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 290, 190, 230));
 
         JLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/b3900ff2-e7b3-4270-abac-58e76641.png"))); // NOI18N
         JLabel1.setText("jLabel1");
         getContentPane().add(JLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(-20, 0, -1, -1));
+        getContentPane().setComponentZOrder(btnfacil, 0);
+        getContentPane().setComponentZOrder(btndificil, 0);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnfacilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnfacilActionPerformed
-        TelaQuiz jogo = new TelaQuiz("Fácil");
-        jogo.setVisible(true);
-    this.dispose(); // Fecha a tela de dificuldade
+        abrirQuiz("FACIL");
     }//GEN-LAST:event_btnfacilActionPerformed
 
     private void btndificilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btndificilActionPerformed
-        TelaQuiz jogo = new TelaQuiz("Difícil");
-        jogo.setVisible(true);
-    this.dispose(); // Fecha a tela de dificuldade        // TODO add your handling code here:
+        abrirQuiz("DIFICIL");
     }//GEN-LAST:event_btndificilActionPerformed
+
+    private void abrirQuiz(String dificuldade) {
+        try {
+            TelaQuiz jogo = new TelaQuiz(dificuldade);
+            jogo.setLocationRelativeTo(null);
+            jogo.setVisible(true);
+            dispose();
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir o quiz: " + e.getMessage());
+        }
+    }
 
     /**
      * @param args the command line arguments
